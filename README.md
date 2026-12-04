@@ -44,13 +44,13 @@ A short walkthrough of opening Movie Mode doors and updating the calendar backdr
 
 ## Current Status
 
-- Current release: `1.7.0.0`
+- Current release: `1.7.0.1`
 - Native target: stable Jellyfin `12.0`
 
 
 ## Jellyfin Compatibility
 
-Advent Calendar `1.7.0.0` targets stable Jellyfin 12 and is available through the repository manifest. Jellyfin 10.11 installations should remain on [Advent Calendar 1.6.2.12](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12).
+Advent Calendar `1.7.0.1` targets stable Jellyfin 12 and is available through the repository manifest. Jellyfin 10.11 installations should remain on [Advent Calendar 1.6.2.12](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12).
 
 ## Playback Compatibility
 

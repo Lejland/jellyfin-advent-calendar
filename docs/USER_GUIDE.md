@@ -70,7 +70,7 @@ Enable **Calendar playlist** and select one or more playlist users. Each selecte
 
 The playlist can include the active webpage calendar and any number of additional playlist-only series. For each calendar day, every configured series contributes the episode matching that door number. Movie Mode contributes the movie assigned to that day's door. Multiple daily items can keep their configured order or use a stable random order.
 
-Use **Sync playlist now** to apply changes immediately. The scheduled task also syncs enabled playlists daily at 00:05. When **Remove watched items the following day** is enabled, managed items watched after being added are removed on the next sync; unwatched items remain for catch-up. **Clear managed playlists** removes playlists created by the plugin.
+Use **Sync playlist now** to apply changes immediately. The scheduled task also syncs enabled playlists daily at 00:05. When **Exclude watched items** is enabled, every sync removes watched items and avoids adding content already marked watched; unwatched items remain for catch-up. Resetting an item's watched status allows a later sync to add it again. **Clear managed playlists** removes playlists created by the plugin.
 
 ## Custom Background
 

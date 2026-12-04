@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0.1 - 2026-12-04
+
+Fixed:
+
+- remove watched calendar items immediately during sync and prevent watched items from being re-added
+- allow items to return on a later sync if their watched status is reset
+
 ## 1.7.0.0 - 2026-12-04
 
 Added:

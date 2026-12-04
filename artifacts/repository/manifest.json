@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/Lejland/jellyfin-advent-calendar/main/assets/advent-calendar-social.png",
     "versions": [
       {
+        "version": "1.7.0.1",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Lejland/jellyfin-advent-calendar/releases/download/v1.7.0.1/jellyfin-plugin-advent-calendar_1.7.0.1.zip",
+        "checksum": "f1d837cbe7ea4400da3bac8fe2017308",
+        "timestamp": "2026-12-04T15:49:10Z",
+        "changelog": "Fixes playlist synchronization so watched items are removed immediately and are not re-added while marked watched."
+      },
+      {
         "version": "1.7.0.0",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/Lejland/jellyfin-advent-calendar/releases/download/v1.7.0.0/jellyfin-plugin-advent-calendar_1.7.0.0.zip",

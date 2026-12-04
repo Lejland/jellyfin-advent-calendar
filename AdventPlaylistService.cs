@@ -198,11 +198,6 @@ public sealed class AdventPlaylistService
                     .Select(itemId => itemId!.Value)
                     .ToHashSet();
 
-                var completedIds = userState.CompletedItemIds
-                    .Select(value => Guid.TryParse(value, out var id) ? id : Guid.Empty)
-                    .Where(id => id != Guid.Empty)
-                    .ToHashSet();
-
                 var desiredItems = itemsByDoor
                     .Where(entry => entry.Key <= unlockedDoorCount && entry.Key > userState.ClearedThroughDoor)
                     .OrderBy(entry => entry.Key)
@@ -210,6 +205,12 @@ public sealed class AdventPlaylistService
                     .DistinctBy(item => item.Id)
                     .ToList();
                 var desiredIds = desiredItems.Select(item => item.Id).ToHashSet();
+                var completedIds = config.PlaylistRemoveWatchedNextDay
+                    ? desiredItems
+                        .Where(item => _userDataManager.GetUserData(user, item)?.Played == true)
+                        .Select(item => item.Id)
+                        .ToHashSet()
+                    : [];
 
                 var removals = new HashSet<Guid>();
                 foreach (var tracked in userState.AddedUtc.ToArray())
@@ -230,29 +231,16 @@ public sealed class AdventPlaylistService
                         userState.AddedUtc.Remove(tracked.Key);
                         continue;
                     }
+                }
 
-                    if (!config.PlaylistRemoveWatchedNextDay
-                        || tracked.Value.ToLocalTime().Date >= now.Date)
+                foreach (var completedId in completedIds)
+                {
+                    if (existingItemIds.Contains(completedId))
                     {
-                        continue;
+                        removals.Add(completedId);
                     }
 
-                    var item = _libraryManager.GetItemById(itemId);
-                    if (item is null)
-                    {
-                        continue;
-                    }
-
-                    var userData = _userDataManager.GetUserData(user, item);
-                    if (userData is not null
-                        && userData.Played
-                        && userData.LastPlayedDate.HasValue
-                        && userData.LastPlayedDate.Value.ToUniversalTime() >= tracked.Value.AddSeconds(-5))
-                    {
-                        removals.Add(itemId);
-                        completedIds.Add(itemId);
-                        userState.AddedUtc.Remove(tracked.Key);
-                    }
+                    userState.AddedUtc.Remove(completedId.ToString("N", CultureInfo.InvariantCulture));
                 }
 
                 if (removals.Count > 0)
