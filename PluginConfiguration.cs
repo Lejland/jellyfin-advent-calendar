@@ -57,4 +57,20 @@ public class PluginConfiguration : BasePluginConfiguration
     public int[] OpenedDoors { get; set; } = Array.Empty<int>();
 
     public string OpenedDoorsByUserJson { get; set; } = string.Empty;
+
+    public bool PlaylistEnabled { get; set; }
+
+    public string PlaylistNameTemplate { get; set; } = "Advent Calendar {year}";
+
+    public string PlaylistUserIdsJson { get; set; } = "[]";
+
+    public bool PlaylistIncludeActiveCalendar { get; set; } = true;
+
+    public string PlaylistSeriesSourcesJson { get; set; } = "[]";
+
+    public string PlaylistDailyOrder { get; set; } = "configured";
+
+    public bool PlaylistRemoveWatchedNextDay { get; set; } = true;
+
+    public string PlaylistStateJson { get; set; } = string.Empty;
 }

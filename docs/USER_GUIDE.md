@@ -18,6 +18,8 @@ https://raw.githubusercontent.com/Lejland/jellyfin-advent-calendar/main/artifact
 
 New releases appear in Jellyfin after the repository refreshes.
 
+Release `1.7.0.0` and newer target Jellyfin 12. Jellyfin 10.11 installations should use release `1.6.2.12`.
+
 ### Manual install
 
 Download the ZIP from the [latest release](https://github.com/Lejland/jellyfin-advent-calendar/releases), extract it into your Jellyfin plugin folder, and restart Jellyfin. Keep these files together:
@@ -40,7 +42,7 @@ Open **Dashboard** -> **Plugins** -> **Advent Calendar**. Save after changing se
 | Door 1 opens every year on | Month and day for the first door. Defaults to December 1; earlier doors remain available until the calendar window ends. |
 | Doors | Number of doors to display. |
 | Custom missing episode message | Message shown when no matching episode exists. Supports `{door}` and `{doorNumber}`. |
-| Allowed users | Comma-separated Jellyfin usernames. Leave blank for all signed-in users. |
+| Allowed users | Select the Jellyfin users permitted to open the calendar page. Leave every user unselected to allow all signed-in users. |
 | Try to launch playback in fullscreen | Requests fullscreen when an episode begins. |
 | Debug mode: unlock all doors | Opens every door for testing. Disable it for normal use. |
 | Enable Movie Mode | Uses movies instead of series episodes. When enabled, series and season fields are optional. |
@@ -48,6 +50,7 @@ Open **Dashboard** -> **Plugins** -> **Advent Calendar**. Save after changing se
 | Movie source | Select a Jellyfin movie library, tag, studio, or a movie library and tag together. |
 | Reshuffle movies | Saves a new random movie order. The order stays fixed until this button is used again or the Movie Mode source changes. |
 | Custom calendar background | Optional PNG, JPEG, or WebP image up to 2 MB. It overrides automatic backdrops in both modes until removed. |
+| Enable calendar playlist | Creates and maintains a private, year-specific playlist for each selected playlist user. |
 
 The green **Open advent calendar page** button opens the public page. The red **Close all opened doors** button resets opened-door state for every user for the current year.
 
@@ -60,6 +63,14 @@ Use **Reshuffle movies** only when you intentionally want a new movie order. If 
 ### Die Hard Mode
 
 Enable **Die Hard Mode** while Movie Mode is enabled to create a Die Hard marathon calendar. The plugin searches all Jellyfin movies for titles containing `Die Hard`, ignoring the normal Movie source selection. It shuffles matching films and repeats that shuffled set until every configured door has a movie. If none are found, administrators see an alert and users who try to open a door see `No Die Hard movies found. Christmas is cancelled.`
+
+## Calendar Playlists
+
+Enable **Calendar playlist** and select one or more playlist users. Each selected user receives a private playlist whose name can include `{year}`. Playlist access is separate from the calendar page's **Allowed users** setting.
+
+The playlist can include the active webpage calendar and any number of additional playlist-only series. For each calendar day, every configured series contributes the episode matching that door number. Movie Mode contributes the movie assigned to that day's door. Multiple daily items can keep their configured order or use a stable random order.
+
+Use **Sync playlist now** to apply changes immediately. The scheduled task also syncs enabled playlists daily at 00:05. When **Remove watched items the following day** is enabled, managed items watched after being added are removed on the next sync; unwatched items remain for catch-up. **Clear managed playlists** removes playlists created by the plugin.
 
 ## Custom Background
 

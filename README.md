@@ -40,16 +40,17 @@ A short walkthrough of opening Movie Mode doors and updating the calendar backdr
 - Includes an admin reset to clear remembered opened doors for all users
 - Includes Movie Mode: select a movie library, tag, studio, or Die Hard Mode, assign a saved random order, and reveal a movie behind each door
 - Supports one optional custom calendar background that overrides automatic series or Movie Mode backdrops
+- Creates optional private, year-specific calendar playlists for selected users, including multiple playlist-only series and daily watched-item cleanup
 
 ## Current Status
 
-- Current release: `1.6.2.12`
-- Tested against Jellyfin `10.11.11` and stable Jellyfin `12.0`
+- Current release: `1.7.0.0`
+- Native target: stable Jellyfin `12.0`
 
 
-## Jellyfin 12 Compatibility
+## Jellyfin Compatibility
 
-Advent Calendar `1.6.2.12` has been confirmed working on Jellyfin `10.11.11` and stable Jellyfin `12.0`. The repository manifest targets Jellyfin `10.11.x`, but the same ZIP from the [normal release](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12) is confirmed for manual installation on stable Jellyfin 12.
+Advent Calendar `1.7.0.0` targets stable Jellyfin 12 and is available through the repository manifest. Jellyfin 10.11 installations should remain on [Advent Calendar 1.6.2.12](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12).
 
 ## Playback Compatibility
 
@@ -61,7 +62,7 @@ Inline HLS playback bundles [hls.js 1.7.3](https://github.com/video-dev/hls.js),
 
 ## Quick Configuration
 
-Follow the [user guide](docs/USER_GUIDE.md) for the complete settings reference, including Series Mode, Movie Mode, custom backgrounds, unlock dates, missing episodes, allowed users, fullscreen playback, and resets.
+Follow the [user guide](docs/USER_GUIDE.md) for the complete settings reference, including Series Mode, Movie Mode, calendar playlists, custom backgrounds, unlock dates, allowed users, playback, and resets.
 
 ## Install And Updates
 

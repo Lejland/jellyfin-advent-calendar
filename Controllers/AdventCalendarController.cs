@@ -11,10 +11,12 @@ namespace Jellyfin.Plugin.AdventCalendar.Controllers;
 public sealed class AdventCalendarController : ControllerBase
 {
     private readonly AdventCalendarService _service;
+    private readonly AdventPlaylistService _playlistService;
 
-    public AdventCalendarController(AdventCalendarService service)
+    public AdventCalendarController(AdventCalendarService service, AdventPlaylistService playlistService)
     {
         _service = service;
+        _playlistService = playlistService;
     }
 
     [AllowAnonymous]
@@ -196,6 +198,27 @@ public sealed class AdventCalendarController : ControllerBase
     public IActionResult GetSeriesSeasons(string seriesId)
     {
         return Ok(_service.GetSeriesSeasons(seriesId));
+    }
+
+    [Authorize(Policy = "RequiresElevation")]
+    [HttpGet("/adventcalendar/admin/playlist/users")]
+    public IActionResult GetPlaylistUsers()
+    {
+        return Ok(_playlistService.GetUsers());
+    }
+
+    [Authorize(Policy = "RequiresElevation")]
+    [HttpPost("/adventcalendar/admin/playlist/sync")]
+    public async Task<IActionResult> SyncPlaylist()
+    {
+        return Ok(await _playlistService.SyncAsync(HttpContext.RequestAborted).ConfigureAwait(false));
+    }
+
+    [Authorize(Policy = "RequiresElevation")]
+    [HttpPost("/adventcalendar/admin/playlist/clear")]
+    public async Task<IActionResult> ClearPlaylist()
+    {
+        return Ok(await _playlistService.ClearAsync(HttpContext.RequestAborted).ConfigureAwait(false));
     }
 
     private bool IsAuthenticated()

@@ -1,5 +1,39 @@
 <div id="AdventCalendarConfigPage" data-role="page" class="page type-interior pluginConfigurationPage">
     <style>
+        #AdventCalendarConfigPage .is-hidden {
+            display: none !important;
+        }
+
+        #AdventCalendarConfigPage .advent-config-panel {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.35rem;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        #AdventCalendarConfigPage .advent-config-panel > h3,
+        #AdventCalendarConfigPage .advent-mode-panel > h4 {
+            margin-top: 0;
+        }
+
+        #AdventCalendarConfigPage .advent-field-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+            gap: 0 1rem;
+        }
+
+        #AdventCalendarConfigPage .advent-mode-panel {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-left: 3px solid #00a4dc;
+            background: rgba(0, 164, 220, 0.06);
+        }
+
+        #AdventCalendarConfigPage .advent-actions > div + div {
+            margin-top: 1rem;
+        }
+
         #AdventCalendarConfigPage .advent-button-open {
             background-color: #248a3d;
             color: #fff;
@@ -62,6 +96,44 @@
             background: rgba(198, 40, 40, 0.1);
             color: #f0a0a0;
         }
+        #AdventCalendarConfigPage .advent-playlist-panel {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.35rem;
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        #AdventCalendarConfigPage .advent-playlist-users {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+            gap: 0.35rem 1rem;
+            margin-top: 0.5rem;
+        }
+
+        #AdventCalendarConfigPage .advent-playlist-source {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+            padding: 0.65rem 0.75rem;
+            border-left: 3px solid #00a4dc;
+            background: rgba(0, 164, 220, 0.08);
+        }
+
+        #AdventCalendarConfigPage .advent-playlist-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        #AdventCalendarConfigPage .advent-playlist-status {
+            min-height: 1.35rem;
+            margin-top: 0.75rem;
+        }
+
 
         #AdventCalendarConfigPage .advent-movie-status.is-warning {
             border-left-color: #d69a29;
@@ -74,26 +146,33 @@
             <form class="adventCalendarConfigForm">
                 <div class="verticalSection verticalSection-extrabottompadding">
                     <h2>Advent Calendar</h2>
-                    <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="txtPageTitle">Page title</label>
-                        <input id="txtPageTitle" is="emby-input" />
-                    </div>
-                    <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="txtLanguage">Language</label>
-                        <input id="txtLanguage" is="emby-input" placeholder="da-DK" />
-                    </div>
-                    <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="fileCustomBackground">Custom calendar background</label>
-                        <input id="fileCustomBackground" type="file" accept="image/png,image/jpeg,image/webp" />
-                        <button id="btnRemoveCustomBackground" is="emby-button" type="button" class="raised">Remove background image</button>
-                        <div id="customBackgroundStatus" class="fieldDescription"></div>
-                    </div>
+                    <section class="advent-config-panel">
+                        <h3>Calendar Page</h3>
+                        <div class="advent-field-grid">
+                            <div class="inputContainer">
+                                <label class="inputLabel inputLabelUnfocused" for="txtPageTitle">Page title</label>
+                                <input id="txtPageTitle" is="emby-input" />
+                            </div>
+                            <div class="inputContainer">
+                                <label class="inputLabel inputLabelUnfocused" for="txtLanguage">Language</label>
+                                <input id="txtLanguage" is="emby-input" placeholder="da-DK" />
+                            </div>
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="fileCustomBackground">Custom calendar background</label>
+                            <input id="fileCustomBackground" type="file" accept="image/png,image/jpeg,image/webp" />
+                            <button id="btnRemoveCustomBackground" is="emby-button" type="button" class="raised">Remove background image</button>
+                            <div id="customBackgroundStatus" class="fieldDescription"></div>
+                        </div>
+                    </section>
+                    <section class="advent-config-panel">
+                    <h3>Calendar Content</h3>
                     <label class="checkboxContainer">
                         <input id="chkMovieModeEnabled" is="emby-checkbox" type="checkbox" />
                         <span>Enable Movie Mode</span>
                     </label>
-                    <div id="movieModeSettings" class="verticalSection">
-                        <h3>Movie Mode</h3>
+                    <div id="movieModeSettings" class="advent-mode-panel is-hidden">
+                        <h4>Movie Mode</h4>
                         <div class="inputContainer">
                             <label class="inputLabel inputLabelUnfocused" for="selMovieSourceType">Movie source</label>
                             <select id="selMovieSourceType" is="emby-select"><option value="library">Movie library</option><option value="tag">Tag</option><option value="studio">Studio</option><option value="libraryTag">Movie library and tag</option></select>
@@ -128,7 +207,8 @@
                             <div class="fieldDescription">Fills every door with a shuffled Die Hard marathon. It searches all Jellyfin movies and ignores the normal Movie source selection.</div>
                         </div>
                     </div>
-                    <div id="seriesModeSettings">
+                    <div id="seriesModeSettings" class="advent-mode-panel">
+                    <h4>Series Mode</h4>
                     <div class="inputContainer">
                         <label class="inputLabel inputLabelUnfocused" for="txtSeriesSearch">Series</label>
                         <input id="txtSeriesSearch" is="emby-input" list="seriesSuggestions" placeholder="Start typing a Jellyfin series name" autocomplete="off" />
@@ -142,6 +222,60 @@
                     </div>
                     <div id="seriesSelectionStatus" class="fieldDescription"></div>
                     </div>
+                    </section>
+                    <section class="advent-config-panel">
+                    <h3>Calendar Playlist</h3>
+                    <label class="checkboxContainer">
+                        <input id="chkPlaylistEnabled" is="emby-checkbox" type="checkbox" />
+                        <span>Enable calendar playlist</span>
+                    </label>
+                    <div class="fieldDescription">Creates a private, year-specific Jellyfin playlist for each selected user. Playlist users are independent from the webpage's Allowed users setting.</div>
+                    <div id="playlistSettings" class="advent-playlist-panel is-hidden">
+                        <h3>Playlist Setup</h3>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtPlaylistName">Playlist name</label>
+                            <input id="txtPlaylistName" is="emby-input" placeholder="Advent Calendar {year}" />
+                            <div class="fieldDescription">Use <code>{year}</code> to create a separate playlist for each calendar year.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <div class="inputLabel inputLabelUnfocused">Playlist users</div>
+                            <div id="playlistUsers" class="advent-playlist-users"></div>
+                        </div>
+                        <label class="checkboxContainer">
+                            <input id="chkPlaylistIncludeActive" is="emby-checkbox" type="checkbox" />
+                            <span>Include the active webpage calendar</span>
+                        </label>
+                        <div class="fieldDescription">Uses the current series, or the current Movie Mode assignments. Additional series below are playlist-only.</div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtPlaylistSeriesSearch">Add playlist-only series</label>
+                            <input id="txtPlaylistSeriesSearch" is="emby-input" list="playlistSeriesSuggestions" placeholder="Start typing a Jellyfin series name" autocomplete="off" />
+                            <datalist id="playlistSeriesSuggestions"></datalist>
+                            <input id="txtPlaylistSeasonNumbers" is="emby-input" placeholder="Season numbers: 1 or 1,2" />
+                            <button id="btnAddPlaylistSeries" is="emby-button" type="button" class="raised">Add series</button>
+                            <div class="fieldDescription">Each added series contributes the episode matching that day's door number.</div>
+                        </div>
+                        <div id="playlistSeriesSources"></div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="selPlaylistOrder">Multiple items for one day</label>
+                            <select id="selPlaylistOrder" is="emby-select">
+                                <option value="configured">Keep configured order</option>
+                                <option value="random">Stable random order</option>
+                            </select>
+                        </div>
+                        <label class="checkboxContainer">
+                            <input id="chkPlaylistRemoveWatched" is="emby-checkbox" type="checkbox" />
+                            <span>Remove watched items the following day</span>
+                        </label>
+                        <div class="fieldDescription">Unwatched items remain so users can catch up. Items watched before this calendar added them are not removed.</div>
+                        <div class="advent-playlist-actions">
+                            <button id="btnSyncPlaylist" is="emby-button" type="button" class="raised button-submit">Sync playlist now</button>
+                            <button id="btnClearPlaylist" is="emby-button" type="button" class="raised advent-button-reset">Clear managed playlists</button>
+                        </div>
+                        <div id="playlistStatus" class="fieldDescription advent-playlist-status" role="status" aria-live="polite"></div>
+                    </div>
+                    </section>
+                    <section class="advent-config-panel">
+                    <h3>Schedule and Access</h3>
                     <div class="inputContainer">
                         <label class="inputLabel inputLabelUnfocused" for="selFirstDoorMonth">Door 1 opens every year on</label>
                         <select id="selFirstDoorMonth" is="emby-select">
@@ -171,9 +305,9 @@
                         <div class="fieldDescription">Optional. Leave empty to disable missing doors. If set, missing doors will show this message globally. You can use <code>{door}</code> or <code>{doorNumber}</code>.</div>
                     </div>
                     <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="txtAllowedUsers">Allowed users</label>
-                        <input id="txtAllowedUsers" is="emby-input" placeholder="alice,bob,charlie" />
-                        <div class="fieldDescription">Comma-separated usernames. Leave empty to allow every signed-in user.</div>
+                        <div class="inputLabel inputLabelUnfocused">Allowed users</div>
+                        <div id="allowedUsers" class="advent-playlist-users"></div>
+                        <div class="fieldDescription">Select who can open the calendar page. Leave every user unselected to allow all signed-in users.</div>
                     </div>
                     <label class="checkboxContainer">
                         <input id="chkAutoFullscreen" is="emby-checkbox" type="checkbox" />
@@ -183,7 +317,10 @@
                         <input id="chkDebugUnlockAllDoors" is="emby-checkbox" type="checkbox" />
                         <span>Debug mode: unlock all doors</span>
                     </label>
-                    <div id="movieModeActions" class="is-hidden" style="margin-top: 1rem;">
+                    </section>
+                    <section class="advent-config-panel advent-actions">
+                    <h3>Actions</h3>
+                    <div id="movieModeActions" class="is-hidden">
                         <button id="btnReshuffleMovies" is="emby-button" type="button" class="raised block">Reshuffle movies</button>
                         <div id="movieModeStatus" class="fieldDescription advent-movie-status" role="status" aria-live="polite"></div>
                         <div class="fieldDescription">Save source changes first. Reshuffle keeps the selected source and creates a new door order.</div>
@@ -193,18 +330,19 @@
                             <span>Save</span>
                         </button>
                     </div>
-                    <div style="margin-top: 1rem;">
+                    <div>
                         <button id="btnOpenCalendar" is="emby-button" type="button" class="raised block advent-button-open">
                             <span>Open advent calendar page</span>
                         </button>
                         <div class="fieldDescription">Quick access to the public calendar page.</div>
                     </div>
-                    <div style="margin-top: 1rem;">
+                    <div>
                         <button id="btnResetDoors" is="emby-button" type="button" class="raised block advent-button-reset">
                             <span>Close all opened doors</span>
                         </button>
                         <div class="fieldDescription">Resets the remembered opened state for the current year for all users.</div>
                     </div>
+                    </section>
                 </div>
             </form>
         </div>
@@ -220,6 +358,219 @@
             let selectedSeries = null;
             let searchTimer = 0;
             let customBackgroundImageData = '';
+            const playlistSeriesSearchInput = page.querySelector('#txtPlaylistSeriesSearch');
+            const playlistSeriesSuggestions = page.querySelector('#playlistSeriesSuggestions');
+            const playlistSeasonNumbersInput = page.querySelector('#txtPlaylistSeasonNumbers');
+            let selectedPlaylistSeries = null;
+            let playlistSources = [];
+            let playlistSearchTimer = 0;
+            function parseConfigArray(value) {
+                try {
+                    const parsed = JSON.parse(value || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            function togglePlaylistSettings() {
+                const enabled = page.querySelector('#chkPlaylistEnabled').checked;
+                page.querySelector('#playlistSettings').classList.toggle('is-hidden', !enabled);
+            }
+
+            function setPlaylistStatus(text, isError) {
+                const status = page.querySelector('#playlistStatus');
+                status.textContent = text || '';
+                status.style.color = isError ? '#f0a0a0' : '';
+            }
+
+            function renderPlaylistSources() {
+                const container = page.querySelector('#playlistSeriesSources');
+                container.innerHTML = '';
+                if (!playlistSources.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'fieldDescription';
+                    empty.textContent = 'No playlist-only series added.';
+                    container.appendChild(empty);
+                    return;
+                }
+
+                playlistSources.forEach(function (source, index) {
+                    const row = document.createElement('div');
+                    row.className = 'advent-playlist-source';
+                    const description = document.createElement('span');
+                    const name = source.SeriesName || source.seriesName || 'Unknown series';
+                    const seasons = source.SeasonNumbers || source.seasonNumbers || '1';
+                    description.textContent = name + ' · Season' + (String(seasons).indexOf(',') === -1 ? ' ' : 's ') + seasons;
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'advent-select-clear';
+                    remove.title = 'Remove ' + name;
+                    remove.setAttribute('aria-label', 'Remove ' + name);
+                    remove.textContent = '×';
+                    remove.addEventListener('click', function () {
+                        playlistSources.splice(index, 1);
+                        renderPlaylistSources();
+                        setPlaylistStatus('Playlist source removed. Click Save to apply.');
+                    });
+                    row.appendChild(description);
+                    row.appendChild(remove);
+                    container.appendChild(row);
+                });
+            }
+
+            function renderPlaylistUsers(users, selectedIds) {
+                const container = page.querySelector('#playlistUsers');
+                container.innerHTML = '';
+                users.forEach(function (user) {
+                    const label = document.createElement('label');
+                    label.className = 'checkboxContainer';
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.setAttribute('is', 'emby-checkbox');
+                    input.dataset.userId = user.id;
+                    input.checked = selectedIds.indexOf(String(user.id).toLowerCase()) !== -1;
+                    const text = document.createElement('span');
+                    text.textContent = user.name;
+                    label.appendChild(input);
+                    label.appendChild(text);
+                    container.appendChild(label);
+                });
+            }
+
+            function renderAllowedUsers(users, selectedNames) {
+                const container = page.querySelector('#allowedUsers');
+                container.innerHTML = '';
+                users.forEach(function (user) {
+                    const label = document.createElement('label');
+                    label.className = 'checkboxContainer';
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.setAttribute('is', 'emby-checkbox');
+                    input.dataset.userName = user.name;
+                    input.checked = selectedNames.indexOf(String(user.name).toLowerCase()) !== -1;
+                    const text = document.createElement('span');
+                    text.textContent = user.name;
+                    label.appendChild(input);
+                    label.appendChild(text);
+                    container.appendChild(label);
+                });
+            }
+
+            function getSelectedPlaylistUserIds() {
+                return Array.from(page.querySelectorAll('#playlistUsers input[type="checkbox"]:checked'))
+                    .map(function (input) { return input.dataset.userId; })
+                    .filter(Boolean);
+            }
+
+            function getSelectedAllowedUsernames() {
+                return Array.from(page.querySelectorAll('#allowedUsers input[type="checkbox"]:checked'))
+                    .map(function (input) { return input.dataset.userName; })
+                    .filter(Boolean);
+            }
+
+            function renderPlaylistSeriesSuggestions(items) {
+                playlistSeriesSuggestions.innerHTML = '';
+                items.forEach(function (item) {
+                    const option = document.createElement('option');
+                    option.value = item.name;
+                    option.dataset.id = item.id;
+                    playlistSeriesSuggestions.appendChild(option);
+                });
+            }
+
+            async function searchPlaylistSeries(query) {
+                const items = await fetchJson('/adventcalendar/admin/series?query=' + encodeURIComponent(query || ''));
+                renderPlaylistSeriesSuggestions(items);
+                return items;
+            }
+
+            async function resolvePlaylistSeriesSelection() {
+                const typedName = playlistSeriesSearchInput.value.trim();
+                if (!typedName) {
+                    throw new Error('Choose a playlist-only series first.');
+                }
+
+                if (selectedPlaylistSeries && selectedPlaylistSeries.name.toLowerCase() === typedName.toLowerCase()) {
+                    return selectedPlaylistSeries;
+                }
+
+                const option = Array.from(playlistSeriesSuggestions.options).find(function (entry) {
+                    return entry.value.toLowerCase() === typedName.toLowerCase() && entry.dataset.id;
+                });
+                if (option) {
+                    selectedPlaylistSeries = { id: option.dataset.id, name: option.value };
+                    return selectedPlaylistSeries;
+                }
+
+                const matches = await searchPlaylistSeries(typedName);
+                const exact = matches.find(function (item) {
+                    return item.name.toLowerCase() === typedName.toLowerCase();
+                });
+                if (!exact) {
+                    throw new Error('No Jellyfin series matched that name exactly.');
+                }
+
+                selectedPlaylistSeries = exact;
+                return selectedPlaylistSeries;
+            }
+
+            async function addPlaylistSeries() {
+                const series = await resolvePlaylistSeriesSelection();
+                const requested = normalizeSeasonNumbers(playlistSeasonNumbersInput.value);
+                const seasons = await fetchJson('/adventcalendar/admin/series/' + encodeURIComponent(series.id) + '/seasons');
+                const available = seasons.map(function (season) { return String(season.number); });
+                const missing = requested.filter(function (number) { return available.indexOf(number) === -1; });
+                if (missing.length) {
+                    throw new Error('The selected series is missing season ' + missing.join(', ') + '.');
+                }
+
+                const existing = playlistSources.findIndex(function (source) {
+                    return String(source.SeriesId || source.seriesId).toLowerCase() === String(series.id).toLowerCase();
+                });
+                const value = {
+                    SeriesId: series.id,
+                    SeriesName: series.name,
+                    SeasonNumbers: requested.join(',')
+                };
+                if (existing === -1) {
+                    playlistSources.push(value);
+                } else {
+                    playlistSources[existing] = value;
+                }
+
+                selectedPlaylistSeries = null;
+                playlistSeriesSearchInput.value = '';
+                playlistSeasonNumbersInput.value = '1';
+                renderPlaylistSources();
+                setPlaylistStatus(series.name + ' added. Click Save to apply.');
+            }
+
+            async function loadPlaylistSettings(config) {
+                const enabled = getConfigValue(config, 'playlistEnabled', 'PlaylistEnabled', false) === true;
+                page.querySelector('#chkPlaylistEnabled').checked = enabled;
+                page.querySelector('#txtPlaylistName').value = getConfigValue(config, 'playlistNameTemplate', 'PlaylistNameTemplate', 'Advent Calendar {year}');
+                page.querySelector('#chkPlaylistIncludeActive').checked = getConfigValue(config, 'playlistIncludeActiveCalendar', 'PlaylistIncludeActiveCalendar', true) !== false;
+                page.querySelector('#selPlaylistOrder').value = getConfigValue(config, 'playlistDailyOrder', 'PlaylistDailyOrder', 'configured');
+                page.querySelector('#chkPlaylistRemoveWatched').checked = getConfigValue(config, 'playlistRemoveWatchedNextDay', 'PlaylistRemoveWatchedNextDay', true) !== false;
+                playlistSources = parseConfigArray(getConfigValue(config, 'playlistSeriesSourcesJson', 'PlaylistSeriesSourcesJson', '[]'));
+                renderPlaylistSources();
+
+                const selectedIds = parseConfigArray(getConfigValue(config, 'playlistUserIdsJson', 'PlaylistUserIdsJson', '[]'))
+                    .map(function (value) { return String(value).toLowerCase(); });
+                const users = await fetchJson('/adventcalendar/admin/playlist/users');
+                renderPlaylistUsers(users, selectedIds);
+                const selectedAllowedNames = String(getConfigValue(config, 'allowedUsernames', 'AllowedUsernames', ''))
+                    .split(',')
+                    .map(function (value) { return value.trim().toLowerCase(); })
+                    .filter(Boolean);
+                renderAllowedUsers(users, selectedAllowedNames);
+                togglePlaylistSettings();
+                setPlaylistStatus(enabled
+                    ? 'Playlist automation is enabled. Save changes before using Sync now.'
+                    : 'Playlist automation is disabled.');
+            }
+
 
             function toggleMovieMode() {
                 const enabled = page.querySelector("#chkMovieModeEnabled").checked;
@@ -227,7 +578,7 @@
                 page.querySelector("#movieModeSettings").classList.toggle("is-hidden", !enabled);
                 page.querySelector("#seriesModeSettings").classList.toggle("is-hidden", enabled);
                 page.querySelector("#movieModeActions").classList.toggle("is-hidden", !enabled);
-                page.querySelector("#movieLibraryContainer").classList.toggle("is-hidden", sourceType !== "library" && sourceType !== "libraryTag");
+                page.querySelector("#movieLibraryContainer").classList.remove("is-hidden");
                 page.querySelector("#movieTagContainer").classList.toggle("is-hidden", sourceType !== "tag" && sourceType !== "libraryTag");
                 page.querySelector("#movieStudioContainer").classList.toggle("is-hidden", sourceType !== "studio");
             }
@@ -551,7 +902,6 @@
                 page.querySelector('#selFirstDoorMonth').value = String(firstDoorMonth >= 1 && firstDoorMonth <= 12 ? firstDoorMonth : 12);
                 page.querySelector('#txtFirstDoorDay').value = firstDoorDay >= 1 && firstDoorDay <= 31 ? firstDoorDay : 1;
                 page.querySelector('#txtMissingEpisodeMessage').value = getConfigValue(config, 'missingEpisodeMessage', 'MissingEpisodeMessage', '');
-                page.querySelector('#txtAllowedUsers').value = getConfigValue(config, 'allowedUsernames', 'AllowedUsernames', '');
                 page.querySelector('#chkAutoFullscreen').checked = getConfigValue(config, 'autoFullscreen', 'AutoFullscreen', true) !== false;
                 page.querySelector('#chkDebugUnlockAllDoors').checked = getConfigValue(config, 'debugUnlockAllDoors', 'DebugUnlockAllDoors', false) === true;
                 customBackgroundImageData = getConfigValue(config, 'customBackgroundImageData', 'CustomBackgroundImageData', '');
@@ -561,6 +911,7 @@
                 await loadMovieSources(config);
                 toggleMovieMode();
                 showSavedMovieModeStatus(config);
+                await loadPlaylistSettings(config);
 
                 await loadSeriesFromConfig(config);
                 await searchSeries(seriesSearchInput.value.trim());
@@ -581,6 +932,71 @@
                 page.querySelector('#fileCustomBackground').value = '';
                 page.querySelector('#customBackgroundStatus').textContent = 'Automatic backgrounds are active.';
             });
+            page.querySelector('#chkPlaylistEnabled').addEventListener('change', function () {
+                togglePlaylistSettings();
+                setPlaylistStatus(this.checked
+                    ? 'Choose users and sources, then click Save.'
+                    : 'Playlist automation is disabled.');
+            });
+
+            playlistSeriesSearchInput.addEventListener('input', function () {
+                selectedPlaylistSeries = null;
+                window.clearTimeout(playlistSearchTimer);
+                playlistSearchTimer = window.setTimeout(function () {
+                    searchPlaylistSeries(playlistSeriesSearchInput.value.trim()).catch(function () {});
+                }, 200);
+            });
+
+            playlistSeriesSearchInput.addEventListener('change', function () {
+                const option = Array.from(playlistSeriesSuggestions.options).find(function (entry) {
+                    return entry.value.toLowerCase() === playlistSeriesSearchInput.value.trim().toLowerCase();
+                });
+                selectedPlaylistSeries = option && option.dataset.id
+                    ? { id: option.dataset.id, name: option.value }
+                    : null;
+            });
+
+            page.querySelector('#btnAddPlaylistSeries').addEventListener('click', async function () {
+                try {
+                    await addPlaylistSeries();
+                } catch (error) {
+                    setPlaylistStatus(error.message || 'Could not add that series.', true);
+                }
+            });
+
+            page.querySelector('#btnSyncPlaylist').addEventListener('click', async function () {
+                const button = this;
+                try {
+                    button.disabled = true;
+                    setPlaylistStatus('Synchronizing calendar playlists...');
+                    const result = await postJson('/adventcalendar/admin/playlist/sync', 'Could not synchronize the playlists.');
+                    const errors = result.errors || result.Errors || [];
+                    setPlaylistStatus((result.message || result.Message || 'Playlist synchronization completed.')
+                        + (errors.length ? ' ' + errors.join(' ') : ''), errors.length > 0);
+                } catch (error) {
+                    setPlaylistStatus(error.message || 'Could not synchronize the playlists.', true);
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
+            page.querySelector('#btnClearPlaylist').addEventListener('click', async function () {
+                if (!window.confirm('Clear every plugin-managed calendar playlist for the selected users?')) {
+                    return;
+                }
+
+                const button = this;
+                try {
+                    button.disabled = true;
+                    const result = await postJson('/adventcalendar/admin/playlist/clear', 'Could not clear the playlists.');
+                    setPlaylistStatus(result.message || result.Message || 'Calendar playlists cleared.');
+                } catch (error) {
+                    setPlaylistStatus(error.message || 'Could not clear the playlists.', true);
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
 
             page.querySelector("#chkMovieModeEnabled").addEventListener("change", function () {
                 toggleMovieMode();
@@ -678,6 +1094,14 @@
                     const selectedMovieTag = page.querySelector("#selMovieTag").value;
                     const selectedMovieStudio = page.querySelector("#selMovieStudio").value;
                     const dieHardModeEnabled = page.querySelector("#chkDieHardModeEnabled").checked;
+                    const playlistEnabled = page.querySelector('#chkPlaylistEnabled').checked;
+                    const playlistUserIds = getSelectedPlaylistUserIds();
+                    if (playlistEnabled && playlistUserIds.length === 0) {
+                        throw new Error('Select at least one Jellyfin user for the calendar playlist.');
+                    }
+                    if (playlistEnabled && !page.querySelector('#chkPlaylistIncludeActive').checked && playlistSources.length === 0) {
+                        throw new Error('Include the active calendar or add at least one playlist-only series.');
+                    }
                     const shouldReshuffleMovies = movieModeEnabled && (
                         !getConfigValue(config, "movieModeEnabled", "MovieModeEnabled", false) ||
                         getConfigValue(config, "movieSourceType", "MovieSourceType", "library") !== selectedMovieSourceType ||
@@ -705,7 +1129,7 @@
                     config.FirstDoorMonth = firstDoorMonth;
                     config.FirstDoorDay = firstDoorDay;
                     config.MissingEpisodeMessage = page.querySelector('#txtMissingEpisodeMessage').value;
-                    config.AllowedUsernames = page.querySelector('#txtAllowedUsers').value;
+                    config.AllowedUsernames = getSelectedAllowedUsernames().join(',');
                     config.MissingEpisodeBehavior = page.querySelector('#txtMissingEpisodeMessage').value.trim() ? 3 : 0;
                     config.AutoFullscreen = page.querySelector('#chkAutoFullscreen').checked;
                     config.DebugUnlockAllDoors = page.querySelector('#chkDebugUnlockAllDoors').checked;
@@ -716,6 +1140,13 @@
                     config.MovieTag = selectedMovieTag;
                     config.MovieStudio = selectedMovieStudio;
                     config.DieHardModeEnabled = dieHardModeEnabled;
+                    config.PlaylistEnabled = playlistEnabled;
+                    config.PlaylistNameTemplate = page.querySelector('#txtPlaylistName').value.trim() || 'Advent Calendar {year}';
+                    config.PlaylistUserIdsJson = JSON.stringify(playlistUserIds);
+                    config.PlaylistIncludeActiveCalendar = page.querySelector('#chkPlaylistIncludeActive').checked;
+                    config.PlaylistSeriesSourcesJson = JSON.stringify(playlistSources);
+                    config.PlaylistDailyOrder = page.querySelector('#selPlaylistOrder').value;
+                    config.PlaylistRemoveWatchedNextDay = page.querySelector('#chkPlaylistRemoveWatched').checked;
 
                     await ApiClient.updatePluginConfiguration(activePluginId, config);
                     const backgroundFile = page.querySelector('#fileCustomBackground').files[0];
@@ -726,6 +1157,14 @@
                     }
                     if (shouldReshuffleMovies) {
                         await reshuffleMovies();
+                    }
+                    if (playlistEnabled) {
+                        const playlistResult = await postJson('/adventcalendar/admin/playlist/sync', 'The settings were saved, but the playlists could not be synchronized.');
+                        const playlistErrors = playlistResult.errors || playlistResult.Errors || [];
+                        setPlaylistStatus((playlistResult.message || playlistResult.Message || 'Calendar playlists synchronized.')
+                            + (playlistErrors.length ? ' ' + playlistErrors.join(' ') : ''), playlistErrors.length > 0);
+                    } else {
+                        setPlaylistStatus('Playlist automation is disabled.');
                     }
                     Dashboard.processPluginConfigurationUpdateResult();
                 } catch (error) {

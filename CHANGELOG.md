@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.7.0.0 - 2026-12-04
+
+Added:
+
+- create private, year-specific Advent Calendar playlists for selected Jellyfin users
+- include the active Series or Movie Mode calendar and add multiple playlist-only series
+- sync the current day's items manually or automatically each day at 00:05
+- optionally remove watched managed items the following day while retaining unwatched catch-up items
+- choose configured or stable-random ordering when multiple shows contribute items for one day
+- clear all playlists managed by the plugin
+
+Improved:
+
+- target stable Jellyfin 12 natively
+- group the admin page into clear, conditional sections
+- select allowed calendar users from Jellyfin user checkboxes instead of typing usernames
+- keep the Movie library selector visible whenever Movie Mode is enabled
+
 ## 1.6.2.12 - 2026-10-20
 
 Fixed:
