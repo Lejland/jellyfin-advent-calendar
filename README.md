@@ -79,6 +79,8 @@ The calendar uses a desktop mosaic, a two-column tablet layout, and a single-col
 
 The current release is [Advent Calendar 1.7.0.1](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.7.0.1), confirmed working on Jellyfin `12.4`. Do not install the Jellyfin 12 build on Jellyfin 10.11.
 
+> **Legacy support:** Jellyfin 10.11 is no longer actively tested as of December 1, 2026. Release `1.6.2.12` may continue to work, so you are welcome to use it. If it does not, please [open an issue](https://github.com/Lejland/jellyfin-advent-calendar/issues) with the specific error message and relevant Jellyfin log entries. Development and testing will always prioritize the newest stable Jellyfin release over legacy versions.
+
 ## Install
 
 The recommended installation method is Jellyfin's plugin catalog. It also provides update notifications for future releases.
