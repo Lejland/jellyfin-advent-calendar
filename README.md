@@ -1,84 +1,138 @@
 <p align="center">
-  <img src="assets/advent-calendar-social.png" alt="Festive advent calendar doors with cinema-inspired lighting" width="860">
+  <img src="assets/advent-calendar-social.png" alt="Jellyfin Advent Calendar with festive doors and cinema-inspired lighting" width="860">
 </p>
 
-# Jellyfin Advent Calendar Plugin
+<h1 align="center">Jellyfin Advent Calendar</h1>
 
-An unofficial Jellyfin Advent Calendar plugin that adds a custom `/adventcalendar` page for TV episodes or a shuffled Movie Mode calendar.
+<p align="center">
+  Turn episodes or movies from your Jellyfin library into a personal, interactive advent calendar.
+</p>
 
-**Open a door each day and watch the matching episode directly in Jellyfin.**
+<p align="center">
+  <a href="https://github.com/Lejland/jellyfin-advent-calendar/releases/latest"><img src="https://img.shields.io/github/v/release/Lejland/jellyfin-advent-calendar?label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Jellyfin-12.0-00A4DC?logo=jellyfin&logoColor=white" alt="Jellyfin 12.0">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Lejland/jellyfin-advent-calendar" alt="MIT license"></a>
+</p>
 
-## Documentation
+Advent Calendar is an unofficial Jellyfin plugin that adds a responsive `/adventcalendar` page. Open one door each day, reveal its episode or movie, and play it without leaving the calendar. Unlocking and opened-door progress are tracked separately for every Jellyfin user.
 
-- [User guide](docs/USER_GUIDE.md): installation, configuration, access, and troubleshooting
-- [Release history](CHANGELOG.md): changes in each version
-- [Security policy](SECURITY.md): supported versions and private vulnerability reporting
-
-## Project Note
-
-This plugin was created 100% with AI.
+Series Mode follows episode numbers across one or more seasons. Movie Mode builds a saved, shuffled calendar from a library, tag, studio, or combined library-and-tag filter. Optional calendar playlists make the day's content available in Jellyfin for viewing later on another device.
 
 ## Demo
 
 <p align="center">
-  <img src="assets/advent-calendar-demo.gif" alt="Animated demonstration of the Jellyfin Advent Calendar Movie Mode" width="960">
+  <img src="assets/advent-calendar-demo.webp" alt="Animated walkthrough of opening a Movie Mode door and changing the calendar backdrop" width="960">
 </p>
 
-A short walkthrough of opening Movie Mode doors and updating the calendar backdrop.
+The calendar uses a desktop mosaic, a two-column tablet layout, and a single-column phone layout that brings the current door into view.
 
+## Highlights
 
-## What It Does
+### Calendar experience
 
-- Adds a public page at `/adventcalendar`
-- Lets admins choose a Jellyfin series and one or more season numbers
-- Maps doors to episodes across one or multiple seasons
-- Keeps missing episode numbers in place instead of shifting later doors
-- Remembers opened doors per signed-in Jellyfin user
-- Supports a global missing-episode message
-- Supports optional username allowlisting
-- Shows a friendly message when a visitor is not signed in
-- Includes an admin reset to clear remembered opened doors for all users
-- Includes Movie Mode: select a movie library, tag, studio, or Die Hard Mode, assign a saved random order, and reveal a movie behind each door
-- Supports one optional custom calendar background that overrides automatic series or Movie Mode backdrops
-- Creates optional private, year-specific calendar playlists for selected users, including multiple playlist-only series and daily watched-item cleanup
+- Configurable opening date and number of doors; the traditional default is December 1 with 24 doors.
+- Earlier unlocked doors remain available, so users can catch up throughout the calendar.
+- Per-user opened-door progress and per-user Movie Mode backdrops.
+- Responsive desktop, tablet, and phone layouts with a fixed, full-page background.
+- Optional custom PNG, JPEG, or WebP background shared by Series Mode and Movie Mode.
+- Admin debug mode for previewing every door outside the calendar period.
 
-## Current Status
+### Series Mode
 
-- Current release: `1.7.0.1`
-- Native target: stable Jellyfin `12.0`
+- Select one Jellyfin series and one or more seasons.
+- Map doors by actual episode number instead of compressing gaps.
+- Keep a missing episode at its intended door without shifting later episodes.
+- Show an optional global missing-content message with door-number placeholders.
 
+### Movie Mode
 
-## Jellyfin Compatibility
+- Build a calendar from a movie library, tag, studio, or library-and-tag combination.
+- Shuffle once and save the movie-to-door order for every user.
+- Reshuffle only when an administrator requests a new order.
+- Reveal movie artwork when a door opens and use the latest opened movie backdrop for that user.
+- Use a built-in mystery-cinema design before a movie has been revealed.
+- Enable **Die Hard Mode** for a shuffled marathon that settles the Christmas-movie debate.
 
-Advent Calendar `1.7.0.1` targets stable Jellyfin 12 and is available through the repository manifest. Jellyfin 10.11 installations should remain on [Advent Calendar 1.6.2.12](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12).
+### Playback and access
 
-## Playback Compatibility
+- Play content in an overlay directly on the calendar page.
+- Fall back to Jellyfin adaptive HLS when a browser cannot decode the original file, including H.265/HEVC on some clients.
+- Optionally request fullscreen when playback starts.
+- Restrict the calendar to selected Jellyfin users or allow every signed-in user.
+- Keep configuration, reset, background, and content-selection operations administrator-only.
 
-Calendar doors first use direct playback. If a browser cannot decode the source, such as H.265/HEVC on some browsers, the plugin automatically switches the same overlay to Jellyfin adaptive HLS playback. Server video transcoding must be enabled for this fallback.
+### Calendar playlists
 
-## Third-Party Notices
+- Create a private, year-specific Jellyfin playlist for each selected user.
+- Add the active calendar item for the current day.
+- Add matching daily episodes from additional playlist-only series without changing the webpage calendar.
+- Keep configured order or use stable random ordering when several items share a day.
+- Exclude watched items while retaining unwatched entries for catch-up.
+- Sync manually or automatically every day at 00:05.
 
-Inline HLS playback bundles [hls.js 1.7.3](https://github.com/video-dev/hls.js), licensed under Apache-2.0. See [its included license](licenses/hls.js-LICENSE).
+## Compatibility
 
-## Quick Configuration
+| Plugin version | Jellyfin version | Status |
+| --- | --- | --- |
+| `1.7.x` | Jellyfin `12.0` | Current native release |
+| [`1.6.2.12`](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12) | Jellyfin `10.11` | Last compatible release |
 
-Follow the [user guide](docs/USER_GUIDE.md) for the complete settings reference, including Series Mode, Movie Mode, calendar playlists, custom backgrounds, unlock dates, allowed users, playback, and resets.
+The current release is [Advent Calendar 1.7.0.1](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.7.0.1). Do not install the Jellyfin 12 build on Jellyfin 10.11.
 
-## Install And Updates
+## Install
 
-Install through Jellyfin instead of copying plugin files manually:
+The recommended installation method is Jellyfin's plugin catalog. It also provides update notifications for future releases.
 
-1. Open **Dashboard**, then **Plugins**, then **Repositories**.
+1. Open **Dashboard** -> **Plugins** -> **Repositories**.
 2. Add this repository URL:
 
 ```text
 https://raw.githubusercontent.com/Lejland/jellyfin-advent-calendar/main/artifacts/repository/manifest.json
 ```
 
-3. Open the plugin catalog, install **Advent Calendar**, then restart Jellyfin if requested.
+3. Open **Catalog**, find **Advent Calendar**, and select **Install**.
+4. Restart Jellyfin when requested.
 
-When a new release is published, Jellyfin will show it under plugin updates. Install the update and restart Jellyfin if requested.
+For a manual installation, download the ZIP from the [latest release](https://github.com/Lejland/jellyfin-advent-calendar/releases/latest), extract it into the Jellyfin plugin directory, and restart Jellyfin. Keep the DLL and its `.deps.json` file together.
+
+## Quick Start
+
+1. Open **Dashboard** -> **Plugins** -> **Advent Calendar**.
+2. Set the page title, opening date, door count, language, and allowed users.
+3. For Series Mode, select a series and enter its season numbers.
+4. For Movie Mode, enable it, select a source and save the configuration to create the fixed door order.
+5. Optionally enable **Debug mode: unlock all doors** while testing.
+6. Select **Open advent calendar page**, or visit `/adventcalendar` on your Jellyfin server.
+7. Disable debug mode before using the live calendar.
+
+See the [user guide](docs/USER_GUIDE.md) for every setting, playlist setup, custom backgrounds, Movie Mode filters, and troubleshooting.
+
+## How Unlocking Works
+
+Door 1 opens on the configured recurring month and day. Each following door opens one day later, including calendars that continue into the next month or year. Once a door unlocks, it stays available for the rest of that calendar window.
+
+Opened doors are remembered independently for each signed-in user. An administrator can reset all remembered doors for the current year from the plugin configuration page.
+
+## Playback Notes
+
+The plugin first attempts direct browser playback. If the browser cannot decode the source, it requests a compatible Jellyfin HLS stream in the same overlay. Jellyfin video transcoding must be enabled for this fallback.
+
+Inline HLS playback bundles [hls.js 1.7.3](https://github.com/video-dev/hls.js), licensed under Apache-2.0. See the [included third-party license](licenses/hls.js-LICENSE).
+
+## Documentation and Support
+
+- [User guide](docs/USER_GUIDE.md): installation, configuration, access, playlists, and troubleshooting
+- [Changelog](CHANGELOG.md): release-by-release changes
+- [Releases](https://github.com/Lejland/jellyfin-advent-calendar/releases): downloadable builds and release notes
+- [Issues](https://github.com/Lejland/jellyfin-advent-calendar/issues): bug reports and feature requests
+- [Security policy](SECURITY.md): supported versions and private vulnerability reporting
+
+## Project Note
+
+This plugin was created 100% with AI, with its behavior and releases tested by the project owner on real Jellyfin servers and clients.
+
+Advent Calendar is a community project and is not affiliated with or endorsed by Jellyfin.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
