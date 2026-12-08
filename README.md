@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Lejland/jellyfin-advent-calendar/releases/latest"><img src="https://img.shields.io/github/v/release/Lejland/jellyfin-advent-calendar?label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Jellyfin-12.0-00A4DC?logo=jellyfin&logoColor=white" alt="Jellyfin 12.0">
+  <img src="https://img.shields.io/badge/tested%20on%20Jellyfin-12.4-00A4DC?logo=jellyfin&logoColor=white" alt="Tested on Jellyfin 12.4">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Lejland/jellyfin-advent-calendar" alt="MIT license"></a>
 </p>
 
@@ -74,10 +74,10 @@ The calendar uses a desktop mosaic, a two-column tablet layout, and a single-col
 
 | Plugin version | Jellyfin version | Status |
 | --- | --- | --- |
-| `1.7.x` | Jellyfin `12.0` | Current native release |
+| `1.7.x` | Jellyfin `12.x` | Native Jellyfin 12 release; tested on `12.4` |
 | [`1.6.2.12`](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.6.2.12) | Jellyfin `10.11` | Last compatible release |
 
-The current release is [Advent Calendar 1.7.0.1](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.7.0.1). Do not install the Jellyfin 12 build on Jellyfin 10.11.
+The current release is [Advent Calendar 1.7.0.1](https://github.com/Lejland/jellyfin-advent-calendar/releases/tag/v1.7.0.1), confirmed working on Jellyfin `12.4`. Do not install the Jellyfin 12 build on Jellyfin 10.11.
 
 ## Install
 
