@@ -1,0 +1,120 @@
+name: Bug report
+description: Report a reproducible problem with Advent Calendar
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Advent Calendar. Please remove API keys, tokens, server addresses, usernames, and media names from all screenshots and logs.
+
+  - type: input
+    id: jellyfin-version
+    attributes:
+      label: Jellyfin version
+      description: Enter the exact version shown in the Jellyfin dashboard.
+      placeholder: "12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Advent Calendar version
+      description: Enter the installed plugin version.
+      placeholder: "1.7.0.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation method
+      options:
+        - Jellyfin plugin repository
+        - Manual release ZIP
+        - Development or test build
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Series Mode
+        - Movie Mode
+        - Die Hard Mode
+        - Calendar playlist
+        - Playback
+        - Mobile or desktop layout
+        - Admin configuration
+        - Installation or update
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: client
+    attributes:
+      label: Client and browser
+      description: Include the device, operating system, browser or Jellyfin client, and version when relevant.
+      placeholder: "iPhone 15, iOS 18, Safari"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe what went wrong and when it started.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste only the relevant Jellyfin log lines. Redact API keys, tokens, addresses, usernames, and media names.
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or additional context
+      description: Add redacted screenshots, network errors, or other details that help explain the problem.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am using the latest Advent Calendar release compatible with my Jellyfin version.
+          required: true
+        - label: I restarted Jellyfin and hard-refreshed the browser when the problem affects the web interface.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: I removed credentials, server details, usernames, and private media information.
+          required: true

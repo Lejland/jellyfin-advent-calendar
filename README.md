@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/Lejland/jellyfin-advent-calendar/releases/latest"><img src="https://img.shields.io/github/v/release/Lejland/jellyfin-advent-calendar?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/tested%20on%20Jellyfin-12.4-00A4DC?logo=jellyfin&logoColor=white" alt="Tested on Jellyfin 12.4">
+  <a href="https://github.com/Lejland/jellyfin-advent-calendar/stargazers"><img src="https://img.shields.io/github/stars/Lejland/jellyfin-advent-calendar?style=flat&logo=github&label=stars" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Lejland/jellyfin-advent-calendar" alt="MIT license"></a>
 </p>
 
@@ -128,6 +129,10 @@ Inline HLS playback bundles [hls.js 1.7.3](https://github.com/video-dev/hls.js),
 - [Releases](https://github.com/Lejland/jellyfin-advent-calendar/releases): downloadable builds and release notes
 - [Issues](https://github.com/Lejland/jellyfin-advent-calendar/issues): bug reports and feature requests
 - [Security policy](SECURITY.md): supported versions and private vulnerability reporting
+
+## Support the Project
+
+If Advent Calendar is useful on your server, [star the repository](https://github.com/Lejland/jellyfin-advent-calendar). Stars help other Jellyfin administrators discover the plugin.
 
 ## Project Note
 
